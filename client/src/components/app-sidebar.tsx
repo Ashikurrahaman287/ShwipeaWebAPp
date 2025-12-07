@@ -7,6 +7,7 @@ import {
   Users,
   LogOut,
   Store,
+  History,
 } from "lucide-react";
 import {
   Sidebar,
@@ -32,6 +33,7 @@ export function AppSidebar() {
   const menuItems = [
     { title: t("dashboard"), url: "/", icon: LayoutDashboard, feature: "dashboard" },
     { title: t("pos"), url: "/pos", icon: ShoppingCart, feature: "pos" },
+    { title: t("salesHistory"), url: "/sales-history", icon: History, feature: "salesHistory" },
     { title: t("inventory"), url: "/inventory", icon: Package, feature: "inventory" },
     { title: t("expenses"), url: "/expenses", icon: Receipt, feature: "expenses" },
     { title: t("investors"), url: "/investors", icon: Users, feature: "investors" },

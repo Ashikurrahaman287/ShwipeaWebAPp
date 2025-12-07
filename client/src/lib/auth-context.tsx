@@ -15,8 +15,8 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
-  admin: ["dashboard", "pos", "inventory", "expenses", "investors", "users", "settings"],
-  moderator: ["dashboard", "pos", "inventory", "expenses"],
+  admin: ["dashboard", "pos", "salesHistory", "inventory", "expenses", "investors", "users", "settings"],
+  moderator: ["dashboard", "pos", "salesHistory", "inventory", "expenses"],
 };
 
 export function AuthProvider({ children }: { children: ReactNode }) {

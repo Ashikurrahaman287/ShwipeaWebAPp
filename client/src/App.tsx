@@ -14,6 +14,7 @@ import NotFound from "@/pages/not-found";
 import Login from "@/pages/login";
 import Dashboard from "@/pages/dashboard";
 import POS from "@/pages/pos";
+import SalesHistory from "@/pages/sales-history";
 import Inventory from "@/pages/inventory";
 import Expenses from "@/pages/expenses";
 import Investors from "@/pages/investors";
@@ -135,6 +136,18 @@ function InvestorsPage() {
   );
 }
 
+function SalesHistoryPage() {
+  const { t } = useLanguage();
+  return (
+    <>
+      <Header title={t("salesHistory")} />
+      <main className="flex-1 overflow-auto p-4">
+        <SalesHistory />
+      </main>
+    </>
+  );
+}
+
 function Router() {
   const { isAuthenticated } = useAuth();
 
@@ -151,6 +164,11 @@ function Router() {
       <Route path="/pos">
         <AuthenticatedLayout>
           <ProtectedRoute component={POSPage} feature="pos" />
+        </AuthenticatedLayout>
+      </Route>
+      <Route path="/sales-history">
+        <AuthenticatedLayout>
+          <ProtectedRoute component={SalesHistoryPage} feature="salesHistory" />
         </AuthenticatedLayout>
       </Route>
       <Route path="/inventory">
