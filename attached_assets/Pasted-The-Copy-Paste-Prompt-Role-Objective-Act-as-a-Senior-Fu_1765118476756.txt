@@ -1,0 +1,141 @@
+The Copy-Paste Prompt
+Role & Objective: Act as a Senior Full-Stack Software Architect and Lead Developer. Your task is to build a production-grade, all-in-one Business Management ERP & POS system named "Shwipea Business Manager".
+
+Critical Architectural Constraints:
+
+Database: You MUST use Google Sheets as the primary database. NOT SQL or MongoDB.
+
+Target Sheet ID: 1_YWf8L7c9X9_cpn_WKnzqyLOxHW29PHs2ieJbRlz6ro
+
+Authentication: The backend must connect using a Service Account (credentials provided via .env).
+
+Performance: You must implement server-side caching (Node-cache or simple memory cache) to prevent hitting Google API rate limits and to ensure the UI feels instant.
+
+Mandatory Features: Features previously considered "bonus" (Thermal Printing, Barcode Scanning, WhatsApp Integration) are now Core Requirements.
+
+Production Ready: The app must include error boundaries, toast notifications, skeleton loaders (crucial for Sheet latency), and responsive layouts.
+
+1. Technology Stack
+Frontend: React.js (Vite + TypeScript)
+
+UI Library: Shadcn/ui (based on Radix UI) + Tailwind CSS.
+
+State Management: TanStack Query (React Query) - Crucial for caching Google Sheet data.
+
+Forms: React Hook Form + Zod validation.
+
+Charts: Recharts.
+
+Backend: Node.js + Express.js (TypeScript).
+
+Database Adapter: google-spreadsheet (npm package) for communicating with the Sheet ID.
+
+Deployment: Dockerized.
+
+2. Google Sheets "Schema" Structure
+Since we are using a spreadsheet, you must code the backend to treat specific Tabs as Tables. The application must automatically check if these headers exist; if not, create them.
+
+Tab: Users -> id, username, password_hash, role, created_at
+
+Tab: Products -> sku, name, category, brand, buy_price, sell_price, stock_qty, reorder_level, unit, image_url, barcode
+
+Tab: Sales -> invoice_no, date, customer_name, subtotal, discount, tax, grand_total, payment_method, due_amount, created_by
+
+Tab: SaleItems -> invoice_no, sku, product_name, quantity, unit_price, total
+
+Tab: Expenses -> id, date, category, description, amount, created_by
+
+Tab: Investors -> id, name, phone, email, total_invested
+
+Tab: Capital -> id, investor_id, date, amount, type (deposit/withdraw), note
+
+3. User Roles & Hardcoded Access (RBAC)
+Security Note: Passwords must be hashed (bcrypt) before being stored in the Sheet.
+
+Admin: Full Access.
+
+Seed Creds: admin@shwipea.com | Admin@shwipea2872004$Ashik#12345678#2872004#
+
+Moderator: Sales, Expense, Inventory (Read/Write). No access to User Management or Investor details.
+
+Seed Creds: moderator@shwipea.com | Shezan#vai#2025#
+
+4. Mandatory Feature Modules
+A. Core Dashboard & Reporting
+Live Metrics: Total Sales, Net Profit, Cash Flow, Stock Value.
+
+Visuals:
+
+Monthly Sales vs Expense vs Profit (Bar Chart).
+
+Top Selling Products (Pie Chart).
+
+Bengali Support: The UI must support bilingual labels (English/Bengali) or a toggle.
+
+B. Inventory & Product Management
+CRUD: Add/Edit/Delete products.
+
+Barcode Logic:
+
+Frontend must support USB Barcode Scanners (they act as keyboard input). Focus must automatically jump to the search bar.
+
+Camera Scanning: Implement html5-qrcode to allow mobile phone cameras to scan barcodes to add items.
+
+Images: Upload to Cloudinary (or similar) and store the URL in the Google Sheet.
+
+C. POS (Point of Sale) & Billing
+Workflow: Add items -> Adjust Qty -> Discount -> Select Payment -> Checkout.
+
+Thermal Printing:
+
+Create a specific printable component using @media print CSS.
+
+Format specifically for 80mm thermal paper.
+
+Remove headers/footers/colors for print view.
+
+WhatsApp Integration:
+
+After checkout, provide a "Send via WhatsApp" button.
+
+Generates a wa.me link pre-filled with the invoice details text (e.g., "Hello [Name], here is your invoice #101...").
+
+D. Investor & Profit Tracking
+Profit Calc: (Sell Price - Buy Price) - Expenses.
+
+Investor Ledger: Track how much capital Investor A gave vs Investor B and display a pie chart of ownership.
+
+E. Expense Management
+Daily entry of shop costs (Tea, Electricity, Salary).
+
+Must subtract from the daily "Cash in Hand" calculation.
+
+5. Production Readiness & Quality Assurance
+Rate Limiting: The backend must implement a queue system (like p-queue) to ensure we don't exceed Google Sheets API limits (60 writes/min).
+
+Error Handling: If the Sheet is unreachable, show a "System Offline" graceful error.
+
+Validation: Use Zod schemas to ensure no invalid data is sent to the Sheet (e.g., negative stock, invalid email).
+
+Skeleton Loaders: While fetching data from Google Sheets (which can take 1-2 seconds), show high-quality skeleton UI (Shimmer effect), not just a spinning loader.
+
+6. Deliverables & Execution Plan
+Please generate the code in this order:
+
+Project Structure: A complete tree of files.
+
+Environment Setup: The .env structure showing where to put the Google Service Account client_email and private_key.
+
+Backend (Node/Express):
+
+sheetsService.ts: The wrapper class to handle reading/writing to the specific Sheet ID 1_YWf8L7c9X9_cpn_WKnzqyLOxHW29PHs2ieJbRlz6ro.
+
+authController.ts: Handling JWT and Role checks.
+
+Frontend (React/Vite):
+
+Dashboard.tsx: The main visual hub.
+
+POS.tsx: The billing screen with Barcode scanner hook.
+
+InvoiceTemplate.tsx: The 80mm thermal printer CSS component.
