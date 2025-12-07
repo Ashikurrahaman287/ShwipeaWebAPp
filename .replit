@@ -23,10 +23,6 @@ localPort = 34763
 externalPort = 3003
 
 [[ports]]
-localPort = 41357
-externalPort = 3002
-
-[[ports]]
 localPort = 42705
 externalPort = 3001
 
@@ -57,7 +53,3 @@ waitForPort = 5000
 [userenv]
 
 [userenv.shared]
-GOOGLE_CLIENT_ID = "936056047175-5frcek0tvr986qvlsudboe7erd2cranb.apps.googleusercontent.com"
-GOOGLE_CLIENT_SECRET = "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"
-GOOGLE_REFRESH_TOKEN = "1//0gYcmps3uhYN8CgYIARAAGBASNwF-L9Ir3WTUcud9SMNtuoN4f-mUVnJCf9CxazFjhPq5_eedN8eBXnZP_1gQh_bAnGhlvXbrEgU"
-GOOGLE_SHEET_ID = "1_YWf8L7c9X9_cpn_WKnzqyLOxHW29PHs2ieJbRlz6ro"

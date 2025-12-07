@@ -69,25 +69,30 @@ export class SheetsStorage implements IStorage {
 
   async seedUsers(): Promise<void> {
     const users = await this.getAllUsers();
-    if (users.length > 0) return;
 
     const adminPassword = "Admin@shwipea2872004$Ashik#12345678#2872004#";
     const modPassword = "Shezan#vai#2025#";
 
-    const adminHash = await bcrypt.hash(adminPassword, 10);
-    const modHash = await bcrypt.hash(modPassword, 10);
+    const adminExists = users.some(u => u.username.toLowerCase() === "admin@shwipea.com");
+    const modExists = users.some(u => u.username.toLowerCase() === "moderator@shwipea.com");
 
-    await this.createUser({
-      username: "admin@shwipea.com",
-      password_hash: adminHash,
-      role: "admin",
-    });
+    if (!adminExists) {
+      const adminHash = await bcrypt.hash(adminPassword, 10);
+      await this.createUser({
+        username: "admin@shwipea.com",
+        password_hash: adminHash,
+        role: "admin",
+      });
+    }
 
-    await this.createUser({
-      username: "moderator@shwipea.com", 
-      password_hash: modHash,
-      role: "moderator",
-    });
+    if (!modExists) {
+      const modHash = await bcrypt.hash(modPassword, 10);
+      await this.createUser({
+        username: "moderator@shwipea.com", 
+        password_hash: modHash,
+        role: "moderator",
+      });
+    }
   }
 
   private async getAllUsers(): Promise<User[]> {
