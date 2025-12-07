@@ -55,7 +55,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Header } from "@/components/header";
 import { TableSkeleton } from "@/components/skeleton-loaders";
 import { useLanguage } from "@/lib/language-context";
 import { useToast } from "@/hooks/use-toast";
@@ -196,18 +195,16 @@ export default function InventoryPage() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-full">
-        <Header title={t("inventory")} />
-        <main className="flex-1 overflow-auto p-6">
+        <div className="flex-1 overflow-auto p-6">
           <TableSkeleton columns={8} rows={10} />
-        </main>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="flex flex-col h-full">
-      <Header title={t("inventory")} />
-      <main className="flex-1 overflow-auto p-6">
+      <div className="flex-1 overflow-auto p-6">
         <div className="space-y-4">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full sm:w-auto">
@@ -330,7 +327,7 @@ export default function InventoryPage() {
             </div>
           )}
         </div>
-      </main>
+      </div>
 
       <Dialog open={showForm} onOpenChange={setShowForm}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">

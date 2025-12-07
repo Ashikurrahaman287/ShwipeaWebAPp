@@ -58,7 +58,6 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Header } from "@/components/header";
 import { MetricCard } from "@/components/metric-card";
 import { TableSkeleton } from "@/components/skeleton-loaders";
 import { useLanguage } from "@/lib/language-context";
@@ -190,18 +189,16 @@ export default function InvestorsPage() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-full">
-        <Header title={t("investors")} />
-        <main className="flex-1 overflow-auto p-6">
+        <div className="flex-1 overflow-auto p-6">
           <TableSkeleton columns={5} rows={8} />
-        </main>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="flex flex-col h-full">
-      <Header title={t("investors")} />
-      <main className="flex-1 overflow-auto p-6">
+      <div className="flex-1 overflow-auto p-6">
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <MetricCard
@@ -418,7 +415,7 @@ export default function InvestorsPage() {
             </TabsContent>
           </Tabs>
         </div>
-      </main>
+      </div>
 
       <Dialog open={showInvestorForm} onOpenChange={setShowInvestorForm}>
         <DialogContent>

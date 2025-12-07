@@ -21,7 +21,6 @@ import {
   Legend,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Header } from "@/components/header";
 import { MetricCard } from "@/components/metric-card";
 import { DashboardSkeleton } from "@/components/skeleton-loaders";
 import { useLanguage } from "@/lib/language-context";
@@ -46,10 +45,9 @@ export default function DashboardPage() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-full">
-        <Header title={t("dashboard")} />
-        <main className="flex-1 overflow-auto p-6">
+        <div className="flex-1 overflow-auto p-6">
           <DashboardSkeleton />
-        </main>
+        </div>
       </div>
     );
   }
@@ -57,13 +55,12 @@ export default function DashboardPage() {
   if (error || !metrics) {
     return (
       <div className="flex flex-col h-full">
-        <Header title={t("dashboard")} />
-        <main className="flex-1 overflow-auto p-6">
+        <div className="flex-1 overflow-auto p-6">
           <div className="flex flex-col items-center justify-center h-full gap-4">
             <AlertTriangle className="h-12 w-12 text-muted-foreground" />
             <p className="text-muted-foreground">{t("error")}</p>
           </div>
-        </main>
+        </div>
       </div>
     );
   }
@@ -72,8 +69,7 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col h-full">
-      <Header title={t("dashboard")} />
-      <main className="flex-1 overflow-auto p-6">
+      <div className="flex-1 overflow-auto p-6">
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             <MetricCard
@@ -222,7 +218,7 @@ export default function DashboardPage() {
             </Card>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

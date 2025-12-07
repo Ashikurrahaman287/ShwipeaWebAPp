@@ -21,7 +21,6 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { Header } from "@/components/header";
 import { BarcodeScanner } from "@/components/barcode-scanner";
 import { InvoiceTemplate, generateWhatsAppLink } from "@/components/invoice-template";
 import { POSSkeleton } from "@/components/skeleton-loaders";
@@ -235,18 +234,16 @@ export default function POSPage() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-full">
-        <Header title={t("pos")} />
-        <main className="flex-1 overflow-hidden p-6">
+        <div className="flex-1 overflow-hidden p-6">
           <POSSkeleton />
-        </main>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="flex flex-col h-full">
-      <Header title={t("pos")} />
-      <main className="flex-1 overflow-hidden p-6">
+      <div className="flex-1 overflow-hidden p-6">
         <div className="flex h-full gap-6">
           <div className="flex-1 flex flex-col gap-4 min-w-0">
             <div className="flex gap-4">
@@ -433,7 +430,7 @@ export default function POSPage() {
             </div>
           </Card>
         </div>
-      </main>
+      </div>
 
       <Dialog open={showCheckout} onOpenChange={setShowCheckout}>
         <DialogContent>

@@ -49,7 +49,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Header } from "@/components/header";
 import { MetricCard } from "@/components/metric-card";
 import { TableSkeleton } from "@/components/skeleton-loaders";
 import { useLanguage } from "@/lib/language-context";
@@ -152,18 +151,16 @@ export default function ExpensesPage() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-full">
-        <Header title={t("expenses")} />
-        <main className="flex-1 overflow-auto p-6">
+        <div className="flex-1 overflow-auto p-6">
           <TableSkeleton columns={5} rows={10} />
-        </main>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="flex flex-col h-full">
-      <Header title={t("expenses")} />
-      <main className="flex-1 overflow-auto p-6">
+      <div className="flex-1 overflow-auto p-6">
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <MetricCard
@@ -267,7 +264,7 @@ export default function ExpensesPage() {
             </div>
           )}
         </div>
-      </main>
+      </div>
 
       <Dialog open={showForm} onOpenChange={setShowForm}>
         <DialogContent>
